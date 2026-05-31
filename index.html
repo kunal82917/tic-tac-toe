@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Tic-Tac-Toe online — challenge a friend or battle an AI." />
+  <title>Tic-Tac-Toe</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="game-wrapper">
+
+    <!-- Header -->
+    <header class="game-header">
+      <h1 class="game-title">Tic-Tac-Toe</h1>
+    </header>
+
+    <!-- Mode Selector -->
+    <div class="mode-row">
+      <button id="btn-pvp" class="mode-btn active">vs Player</button>
+      <span class="mode-divider">|</span>
+      <button id="btn-pvc" class="mode-btn">vs AI</button>
+    </div>
+
+    <!-- Difficulty (shown only in AI mode) -->
+    <div class="difficulty-row hidden" id="difficulty-panel">
+      <button id="diff-easy"   class="diff-btn"        aria-pressed="false">Easy</button>
+      <button id="diff-medium" class="diff-btn"        aria-pressed="false">Medium</button>
+      <button id="diff-hard"   class="diff-btn active" aria-pressed="true">Hard</button>
+    </div>
+
+    <!-- Score -->
+    <div class="score-row">
+      <div class="score-item">
+        <span class="score-letter x-letter">X</span>
+        <span class="score-num" id="score-x">0</span>
+      </div>
+      <div class="score-item draws-item">
+        <span class="score-label">draws</span>
+        <span class="score-num" id="score-draws">0</span>
+      </div>
+      <div class="score-item">
+        <span class="score-letter o-letter">O</span>
+        <span class="score-num" id="score-o">0</span>
+      </div>
+    </div>
+
+    <!-- Turn -->
+    <p class="turn-text" id="turn-text">X's turn</p>
+
+    <!-- Board — classic grid lines only -->
+    <div class="board" id="board" role="grid" aria-label="Game board">
+      <button class="cell" data-index="0" aria-label="Cell 1" role="gridcell"></button>
+      <button class="cell" data-index="1" aria-label="Cell 2" role="gridcell"></button>
+      <button class="cell" data-index="2" aria-label="Cell 3" role="gridcell"></button>
+      <button class="cell" data-index="3" aria-label="Cell 4" role="gridcell"></button>
+      <button class="cell" data-index="4" aria-label="Cell 5" role="gridcell"></button>
+      <button class="cell" data-index="5" aria-label="Cell 6" role="gridcell"></button>
+      <button class="cell" data-index="6" aria-label="Cell 7" role="gridcell"></button>
+      <button class="cell" data-index="7" aria-label="Cell 8" role="gridcell"></button>
+      <button class="cell" data-index="8" aria-label="Cell 9" role="gridcell"></button>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-row">
+      <button id="btn-new-game"     class="action-btn">New Game</button>
+      <button id="btn-reset-scores" class="action-btn secondary">Reset Scores</button>
+    </div>
+
+  </main>
+
+  <!-- Result message -->
+  <div class="result-bar hidden" id="result-bar">
+    <span id="result-text">X wins!</span>
+    <button id="result-play-again" class="action-btn small">Play Again</button>
+  </div>
+
+  <!-- GitHub — fixed bottom-left -->
+  <a class="github-corner" href="https://github.com/kunal82917" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+    <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="" class="github-logo" />
+    <span>GitHub</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
